@@ -6,17 +6,17 @@ const config = {
     telegram: "",  // مثال: "https://t.me/xxxxxx"
 
     servers: [
-        { name: "Hype Soccer 1", ip: "", port: "" },
-        { name: "Hype private",  ip: "", port: "" },
-        { name: "Hype teams",    ip: "", port: "" }
+        { name: "Hype Soccer 1", ip: "51.195.46.24", port: "1313" },
+        { name: "Hype private",  ip: "51.195.46.24", port: "6677" },
+        { name: "Hype teams",    ip: "51.195.46.24", port: "2019" }
     ]
 };
 
 // Website Pages
 
 const pages = {
-    library:  ["Plugin Library",    "Browse HYPE plugins."],
-    academy:  ["Modding Academy",   "Learn BombSquad modding."],
+    library:  ["Rules",    "will be add."],
+    academy:  ["Clubs",   "will be add."],
     showcase: ["Developer Showcase","Discover community projects."]
 };
 
