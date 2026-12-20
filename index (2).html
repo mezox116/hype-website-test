@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYPE WEB</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN GATE (demo) -->
+<div id="gate" class="overlay">
+  <div class="modal login-modal">
+    <div class="login-logo">HYPE</div>
+    <h2 class="login-title">Welcome back</h2>
+    <p class="muted">Choose your login method</p>
+
+    <button class="btn btn-google" onclick="social('Google')">Continue with Google</button>
+    <button class="btn btn-discord" onclick="social('Discord')">Continue with Discord</button>
+
+    <div class="divider"><span>or</span></div>
+
+    <form id="login">
+      <input required placeholder="Username" id="username" autocomplete="off">
+      <input required type="password" placeholder="Password" autocomplete="off">
+      <button class="btn btn-primary" type="submit">Enter website (demo)</button>
+    </form>
+    <small>Demo only — do not enter a real password.</small>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <strong class="brand">HYPE <span>WEB</span></strong>
+  <nav>
+    <button class="btn btn-nav" onclick="page('library')">Plugin Library</button>
+    <button class="btn btn-nav" onclick="page('academy')">Modding Academy</button>
+    <button class="btn btn-nav" onclick="page('showcase')">Developer Showcase</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home">
+
+    <!-- HERO IMAGE (drawn in SVG, no upload needed) -->
+    <svg class="hero" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HYPE BombSquad Merry Christmas">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5a0f26"/>
+          <stop offset="0.55" stop-color="#14183a"/>
+          <stop offset="1" stop-color="#07101f"/>
+        </linearGradient>
+        <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="0.5" stop-color="#ffb3c4"/>
+          <stop offset="1" stop-color="#ff2e5f"/>
+        </linearGradient>
+        <radialGradient id="bomb" cx="0.35" cy="0.3" r="0.9">
+          <stop offset="0" stop-color="#5b6b8c"/>
+          <stop offset="0.5" stop-color="#1c2540"/>
+          <stop offset="1" stop-color="#070b16"/>
+        </radialGradient>
+        <radialGradient id="spark" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff6b0"/>
+          <stop offset="0.5" stop-color="#ffb02e"/>
+          <stop offset="1" stop-color="#ff3d00" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <rect width="800" height="400" rx="28" fill="url(#bg)"/>
+      <circle cx="140" cy="210" r="150" fill="#ff2e5f" opacity="0.12"/>
+      <circle cx="680" cy="120" r="130" fill="#2e8bff" opacity="0.12"/>
+
+      <!-- snow -->
+      <g fill="#fff" opacity="0.85">
+        <circle cx="60" cy="50" r="3"/><circle cx="150" cy="90" r="2"/><circle cx="260" cy="40" r="3"/>
+        <circle cx="380" cy="70" r="2"/><circle cx="470" cy="30" r="3"/><circle cx="590" cy="80" r="2"/>
+        <circle cx="700" cy="45" r="3"/><circle cx="750" cy="150" r="2"/><circle cx="40" cy="170" r="2"/>
+        <circle cx="90" cy="330" r="3"/><circle cx="230" cy="360" r="2"/><circle cx="560" cy="355" r="3"/>
+        <circle cx="720" cy="320" r="2"/><circle cx="330" cy="25" r="2"/><circle cx="640" cy="200" r="2"/>
+      </g>
+
+      <!-- bomb -->
+      <g transform="translate(150 215)">
+        <circle r="92" fill="url(#bomb)"/>
+        <ellipse cx="-30" cy="-38" rx="26" ry="14" fill="#fff" opacity="0.18" transform="rotate(-35 -30 -38)"/>
+        <rect x="-18" y="-112" width="36" height="26" rx="6" fill="#2a3556"/>
+        <path d="M0 -112 C 6 -145, 38 -140, 46 -165" fill="none" stroke="#c9a46a" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="48" cy="-168" r="26" fill="url(#spark)" filter="url(#glow)"/>
+        <g stroke="#fff6b0" stroke-width="3" stroke-linecap="round">
+          <line x1="48" y1="-198" x2="48" y2="-190"/><line x1="78" y1="-168" x2="70" y2="-168"/>
+          <line x1="68" y1="-190" x2="62" y2="-184"/><line x1="28" y1="-190" x2="34" y2="-184"/>
+        </g>
+        <!-- santa hat -->
+        <path d="M-70 -62 Q -20 -130 45 -98 Q 70 -82 74 -54 Z" fill="#e0183f"/>
+        <rect x="-78" y="-70" width="160" height="22" rx="11" fill="#fff"/>
+        <circle cx="52" cy="-110" r="13" fill="#fff"/>
+        <!-- face -->
+        <circle cx="-28" cy="12" r="11" fill="#fff"/><circle cx="28" cy="12" r="11" fill="#fff"/>
+        <circle cx="-25" cy="14" r="5" fill="#0b1220"/><circle cx="31" cy="14" r="5" fill="#0b1220"/>
+        <path d="M-26 46 Q 0 68 26 46" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- text -->
+      <text x="560" y="215" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="150" letter-spacing="6" fill="url(#txt)" filter="url(#glow)">HYPE</text>
+      <text x="560" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="9" fill="#9fc4ff">BOMBSQUAD COMMUNITY</text>
+      <text x="560" y="312" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#ffd6a0">🎄 Merry Christmas 🎄</text>
+    </svg>
+
+    <h1>WELCOME TO <span class="accent">HYPE WEB</span></h1>
+
+    <div class="links">
+      <button class="btn btn-discord btn-lg" onclick="join('discord')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm5 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+        Join Discord Server
+      </button>
+      <button class="btn btn-telegram btn-lg" onclick="join('telegram')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.8-1.5-1.4zM8.4 13.1l9.6-6c.5-.3.9-.1.5.2l-7.8 7.1-.3 3.3z"/></svg>
+        Join Telegram
+      </button>
+      <button class="btn btn-staff btn-lg" onclick="staff()">
+        🔒 Login to Panel Hype <small>Only staff</small>
+      </button>
+    </div>
+
+    <h2>Server <span class="accent">Hype</span> BombSquad</h2>
+    <div class="cards" id="servers"></div>
+  </section>
+
+  <section id="sub" hidden>
+    <button class="btn btn-nav" onclick="page('home')">← Home</button>
+    <h2 id="subtitle"></h2>
+    <p id="content" class="muted"></p>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
