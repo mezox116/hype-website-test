@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYPE WEB</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- ============ LOGIN GATE ============ -->
+<div id="gate" class="overlay">
+  <div class="modal login-modal">
+    <div class="login-logo">HYPE</div>
+    <h2 class="login-title">Welcome back</h2>
+    <p class="muted">Choose your login method</p>
+
+    <button class="btn btn-google" id="googleBtn" onclick="social('Google')"><b class="google-mark">G</b> Continue with Google</button>
+    <div id="gbtn"></div>
+    <button class="btn btn-discord" onclick="social('Discord')"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5a18 18 0 0 0-4-1l-.5 1a14 14 0 0 0-5 0L9 4a18 18 0 0 0-4 1C2 9 1 13 2 17a18 18 0 0 0 5 3l1-2-2-1c4 2 8 2 12 0l-2 1 1 2a18 18 0 0 0 5-3c1-4 0-8-3-12ZM8 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm8 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/></svg> Continue with Discord</button>
+
+    <div class="divider"><span>or</span></div>
+
+    <button class="btn btn-primary" onclick="guest()">◈ Continue as guest</button>
+    <small>Social login requires a backend.</small>
+  </div>
+</div>
+
+<!-- ============ STAFF PANEL ============ -->
+<div id="panel" class="overlay panel-overlay" hidden>
+  <div class="modal panel-modal">
+    <div class="panel-top">
+      <h2>🔒 Panel Hype</h2>
+      <button class="btn btn-nav" onclick="closePanel()">✕ Close</button>
+    </div>
+
+    <!-- step 1: password -->
+    <form id="panelLogin">
+      <p class="muted">Staff only. Enter the panel password.</p>
+      <input type="password" id="panelPass" placeholder="Panel password" autocomplete="off" required>
+      <button class="btn btn-primary" type="submit">Unlock</button>
+    </form>
+
+    <!-- step 2: editor -->
+    <div id="panelEditor" hidden>
+      <p class="muted left">Local demo: changes are saved in this browser only.</p>
+      <div id="panelRows"></div>
+      <div class="panel-actions">
+        <button class="btn btn-primary" onclick="panelSave()">💾 Save</button>
+        <button class="btn btn-nav" onclick="panelExport()">📋 Export</button>
+        <button class="btn btn-nav" onclick="panelReset()">↩ Reset</button>
+      </div>
+
+      <details class="hashbox" hidden>
+        <summary>Change panel password</summary>
+        <p class="muted left">Type a new password, copy the hash, and paste it into <code>staffPasswordHash</code> in <code>script.js</code>.</p>
+        <input type="text" id="newPass" placeholder="New password" autocomplete="off">
+        <button class="btn btn-nav" onclick="makeHash()">Generate hash</button>
+        <input type="text" id="newHash" placeholder="Hash appears here" readonly>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<div class="ticker"><div>Hype Bombsquad Community Since 2019　 ✦　 Hype Bombsquad Community Since 2019　 ✦</div></div>
+<header>
+  <strong class="brand" onclick="page('home')">HYPE <span>WEB</span></strong>
+  <nav>
+    <button class="btn btn-nav" onclick="page('library')">Plugin Library</button>
+    <button class="btn btn-nav" onclick="page('academy')">Modding Academy</button>
+    <button class="btn btn-nav" onclick="page('showcase')">Developer Showcase</button>
+    <span id="userChip" class="chip" hidden></span>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section id="p-home" class="page">
+
+    <!-- HYPE bomb logo drawn in SVG -->
+    <svg class="hero" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HYPE bomb with Santa hat and scarf">
+      <defs>
+        <radialGradient id="bg" cx="0.5" cy="0.45" r="0.75">
+          <stop offset="0" stop-color="#a30c0c"/>
+          <stop offset="0.55" stop-color="#6e0000"/>
+          <stop offset="1" stop-color="#3a0000"/>
+        </radialGradient>
+        <radialGradient id="sph" cx="0.35" cy="0.28" r="0.9">
+          <stop offset="0" stop-color="#4a86da"/>
+          <stop offset="0.35" stop-color="#1f56ad"/>
+          <stop offset="0.7" stop-color="#0b2d78"/>
+          <stop offset="1" stop-color="#041640"/>
+        </radialGradient>
+        <linearGradient id="hat" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f02a2a"/>
+          <stop offset="1" stop-color="#a80808"/>
+        </linearGradient>
+        <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e01818"/>
+          <stop offset="1" stop-color="#a70a0a"/>
+        </linearGradient>
+        <clipPath id="cs"><circle cx="255" cy="370" r="185"/></clipPath>
+
+        <filter id="tex" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="7"/>
+          <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.75  0 0 0 0 1  0 0 0 1.6 -0.62"/>
+        </filter>
+        <filter id="fur" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="3" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="11"/>
+        </filter>
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
+          <feDropShadow dx="5" dy="8" stdDeviation="6" flood-color="#000" flood-opacity=".5"/>
+        </filter>
+
+        <symbol id="sf" viewBox="-12 -12 24 24">
+          <g stroke="#e9e4ee" stroke-width="1.6" stroke-linecap="round" fill="none">
+            <g id="arm"><line x1="0" y1="-11" x2="0" y2="11"/><polyline points="-3,-8 0,-5 3,-8"/><polyline points="-3,8 0,5 3,8"/></g>
+            <use href="#arm" transform="rotate(60)"/>
+            <use href="#arm" transform="rotate(120)"/>
+          </g>
+        </symbol>
+        <symbol id="st" viewBox="-10 -10 20 20">
+          <path d="M0 -10 Q1 -1 10 0 Q1 1 0 10 Q-1 1 -10 0 Q-1 -1 0 -10Z" fill="#f1e9f3"/>
+        </symbol>
+      </defs>
+
+      <rect width="600" height="600" rx="30" fill="url(#bg)"/>
+      <g fill="none" stroke="#d11212" stroke-opacity=".6" stroke-width="1.6">
+        <circle cx="300" cy="300" r="292"/>
+        <circle cx="300" cy="300" r="228"/>
+      </g>
+
+      <!-- snowflakes & sparkles -->
+      <use href="#sf" x="30" y="140" width="40" height="40"/>
+      <use href="#sf" x="385" y="10" width="38" height="38"/>
+      <use href="#sf" x="545" y="145" width="36" height="36"/>
+      <use href="#sf" x="572" y="250" width="34" height="34"/>
+      <use href="#sf" x="-8" y="345" width="34" height="34"/>
+      <use href="#sf" x="40" y="500" width="38" height="38"/>
+      <use href="#sf" x="438" y="540" width="38" height="38"/>
+      <use href="#st" x="85" y="52" width="20" height="20"/>
+      <use href="#st" x="520" y="45" width="16" height="16"/>
+      <use href="#st" x="85" y="195" width="14" height="14"/>
+      <use href="#st" x="95" y="220" width="12" height="12"/>
+      <use href="#st" x="120" y="425" width="18" height="18"/>
+      <use href="#st" x="560" y="440" width="18" height="18"/>
+      <use href="#st" x="530" y="215" width="12" height="12"/>
+
+      <!-- scarf (behind text) -->
+      <g transform="translate(-14 26) scale(.92)">
+      <g>
+        <path d="M385 290 C 425 285, 452 310, 450 350 L 440 500 L 402 494 L 410 372 C 410 350, 400 338, 380 336 Z" fill="url(#scarf)"/>
+        <path d="M425 310 C 450 318, 460 345, 458 380 L 462 520 L 428 516 L 432 400 Z" fill="#c10f0f"/>
+        <g stroke="#b60e0e" stroke-width="5" stroke-linecap="round">
+          <line x1="404" y1="494" x2="402" y2="515"/><line x1="414" y1="496" x2="413" y2="518"/>
+          <line x1="424" y1="497" x2="424" y2="519"/><line x1="436" y1="498" x2="437" y2="520"/>
+          <line x1="448" y1="510" x2="450" y2="532"/><line x1="458" y1="512" x2="461" y2="534"/>
+        </g>
+      </g>
+
+      <!-- bomb sphere -->
+      <circle cx="255" cy="370" r="185" fill="url(#sph)"/>
+      <g clip-path="url(#cs)">
+        <rect x="60" y="180" width="400" height="400" filter="url(#tex)" opacity=".55"/>
+        <ellipse cx="190" cy="250" rx="110" ry="70" fill="#7fb0f5" opacity=".14" transform="rotate(-30 190 250)"/>
+        <circle cx="330" cy="470" r="200" fill="#000" opacity=".18"/>
+      </g>
+
+      <!-- Santa hat sitting on the bomb (tilted) -->
+      <g transform="rotate(32 255 370)">
+        <path d="M150 196 C 150 120, 215 78, 290 92 C 330 100, 372 130, 368 196 Z" fill="url(#hat)"/>
+        <path d="M290 92 C 330 100, 372 130, 368 196 L 330 196 C 335 140, 315 108, 290 92 Z" fill="#7d0404" opacity=".35"/>
+        <path d="M290 92 C 345 70, 405 90, 420 150" fill="none" stroke="url(#hat)" stroke-width="30" stroke-linecap="round"/>
+        <g filter="url(#fur)">
+          <circle cx="428" cy="162" r="27" fill="#cfdffb"/>
+          <circle cx="424" cy="156" r="18" fill="#eef4ff"/>
+          <rect x="130" y="180" width="260" height="46" rx="23" fill="#cfdffb"/>
+          <rect x="136" y="184" width="248" height="20" rx="10" fill="#eef4ff"/>
+        </g>
+      </g>
+
+      <!-- HYPE text -->
+      <text x="300" y="448" text-anchor="middle" textLength="520" lengthAdjust="spacingAndGlyphs"
+            font-family="'Arial Black','Segoe UI Black',Impact,Arial,sans-serif" font-weight="900" font-style="italic"
+            font-size="178" fill="#fff" filter="url(#shadow)">HYPE</text>
+      </g>
+    </svg>
+
+    <h1>WELCOME TO <span class="accent">HYPE WEB</span></h1>
+    <p class="muted tagline">The home of BombSquad's most fun community servers.</p>
+
+    <!-- 4 social buttons -->
+    <div class="socials">
+      <button class="btn btn-discord btn-lg" onclick="join('discord')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm5 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+        Discord Server
+      </button>
+      <button class="btn btn-telegram btn-lg" onclick="join('telegram')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.8-1.5-1.4zM8.4 13.1l9.6-6c.5-.3.9-.1.5.2l-7.8 7.1-.3 3.3z"/></svg>
+        Telegram
+      </button>
+      <button class="btn btn-youtube btn-lg" onclick="join('youtube')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>
+        YouTube
+      </button>
+      <button class="btn btn-instagram btn-lg" onclick="join('instagram')">
+        <svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>
+        Instagram
+      </button>
+    </div>
+    <div class="links">
+      <button class="btn btn-staff" onclick="staff()">⚙ Staff panel</button>
+      <button class="btn btn-staff btn-lg" onclick="openChat()">🔒 Staff chat <small>Only staff</small></button>
+    </div>
+
+    <h2>Server <span class="accent">Hype</span> BombSquad</h2>
+    <div class="cards" id="servers"></div>
+
+    <h2>Explore <span class="accent">Hype</span></h2>
+    <div class="page-cards">
+      <button class="pcard" onclick="page('rules')"><span class="pico">📜</span><b>Rules Hype</b><small>Read before you play</small></button>
+      <button class="pcard" onclick="page('support')"><span class="pico">🎫</span><b>Support Hype</b><small>Open a ticket</small></button>
+      <button class="pcard" onclick="page('vip')"><span class="pico">👑</span><b>How to get VIP</b><small>4 ways to unlock it</small></button>
+      <button class="pcard" onclick="page('commands')"><span class="pico">⌨️</span><b>Commands</b><small>Everyone · VIP · Admin</small></button>
+    </div>
+  </section>
+
+  <!-- ============ SIMPLE PAGES ============ -->
+  <section id="p-simple" class="page" hidden>
+    <button class="btn btn-nav" onclick="page('home')">← Home</button>
+    <h2 id="subtitle"></h2>
+    <p id="content" class="muted"></p>
+  </section>
+
+  <!-- ============ RULES ============ -->
+  <section id="p-rules" class="page" hidden>
+    <button class="btn btn-nav" onclick="page('home')">← Home</button>
+    <h2>📜 Rules <span class="accent">Hype</span></h2>
+
+    <div class="notice">
+      <b>The most updated rules are on our Discord, in the channel #rules.</b>
+      <p>Not having read the rules is not an excuse. Any punishment is applied without discussion — if you think you were punished without reason, you can report it on Discord.</p>
+      <p>We allow freedom (of speech and will), but with limits. We don't punish small things like “you are noob” or “move your ass”. Heavy insults or heavy toxicity are punished.</p>
+      <p class="goodtogo">Behave in a mature and respectful way and you're good to go. Have a good reading!</p>
+      <button class="btn btn-discord" onclick="join('discord')">Open Discord</button>
+    </div>
+
+    <div class="rule-grid">
+      <article class="rule-card">
+        <h3><span class="dot d-discord"></span>Discord Server Rules</h3>
+        <ul class="rules">
+          <li>Be respectful towards everyone.</li>
+          <li>Avoid toxicity in general.</li>
+          <li>Discrimination of any kind is forbidden. Discord doesn't allow the N-word either, so don't use it.</li>
+          <li>Do not insult or harass other people.</li>
+          <li>Don't be indirectly annoying to provoke someone and then report them.</li>
+          <li>The main language of the server is English (the international language, and useful to learn).</li>
+          <li>You can speak other languages only in <code>#🌐・global</code>.</li>
+          <li>Don't mass-mention or mention without a valid reason.</li>
+          <li>Begging for roles is forbidden. VIP can be obtained in different ways.</li>
+          <li>Don't flood or spam channels — you can do that only in <code>#🧨・flood</code>.</li>
+          <li>Don't fill channels with bot commands — use <code>#👾・bot-stuff</code>.</li>
+          <li>Beef and NSFW (not gore) content only in <code>#🥩・beef-n-nsfw</code>.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card">
+        <h3><span class="dot d-game"></span>BombSquad Hype Servers Rules</h3>
+        <ul class="rules">
+          <li>Be honest and don't ruin others' game.</li>
+          <li>Do not kill or betray your teammates.</li>
+          <li>Do not team up with opponents.</li>
+          <li>Don't waste time in games like 1v1 duels or games where only a few players can play while the others wait.</li>
+          <li>Wait 10 seconds before killing an AFK player.</li>
+          <li>Flooding or spamming the chat leads to a ban or mute.</li>
+          <li>Be respectful — the Discord behaviour rules also apply in-game.</li>
+          <li>Avoid toxicity. Discrimination of any kind is forbidden. Do not insult or harass others.</li>
+          <li>Don't be annoying, or annoy others indirectly.</li>
+          <li>Impersonating someone is forbidden, especially if it harms their image — you risk a ban.</li>
+          <li>Farming points, goals, kills or any other profit through unfair or illegitimate ways is strictly prohibited.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card">
+        <h3><span class="dot d-soccer"></span>⚽ Soccer Server Only</h3>
+        <ul class="rules">
+          <li>Pushing the enemy goalkeeper to help your teammates score is not allowed in official games (tournaments, ranked friendlies…).</li>
+          <li>Do not intentionally knock teammates down with bombs.</li>
+          <li>Do not steal the ball from your own teammates.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card">
+        <h3><span class="dot d-cheat"></span>🚫 Cheating</h3>
+        <ul class="rules">
+          <li>If you have special commands (VIP, ADMIN…), do not use them to cheat.</li>
+          <li><b>Cheat</b> = using commands to win or gain an advantage over the game or a player, or to gain points, goals or any other score.</li>
+          <li>Commands are made to have fun, not to help you win more easily.</li>
+          <li><b>HYPE IS NOT PAY TO WIN.</b></li>
+          <li>Check the Rejoining part as well, since it's related.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card">
+        <h3><span class="dot d-rejoin"></span>🔁 Rejoining</h3>
+        <ul class="rules">
+          <li>If someone takes your place when you leave, you may politely ask for it back, but:</li>
+          <li class="sub">The place now rightfully belongs to the person who joined after you.</li>
+          <li class="sub">They can't be forced to leave the game (except in official games).</li>
+          <li class="sub">Don't report this situation — wait for a place to free up.</li>
+          <li>The same applies if you give your place to a friend and someone joins faster.</li>
+          <li>You can't leave the game before being eliminated and then rejoin to avoid giving a kill / advantage to the other team.</li>
+          <li>You can't leave and rejoin to save the ball from going in the goal.</li>
+          <li>Time limits on playing in Hype Servers may be introduced in the future.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card">
+        <h3><span class="dot d-report"></span>📣 Reports</h3>
+        <p class="muted left">The report system is a BombSquad engine built to send reports to Hype's staff (Admins, Developers, Owners…).</p>
+        <div class="codebox"><span>SYNTAX</span><code>/report id-of-player reason</code></div>
+        <div class="codebox"><span>EXAMPLE</span><code>/report 114 insulting</code></div>
+        <p class="muted left">Tip: get a player's id while he's in game with the <code>/list</code> command.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SUPPORT ============ -->
+  <section id="p-support" class="page" hidden>
+    <button class="btn btn-nav" onclick="page('home')">← Home</button>
+    <h2>🎫 Support <span class="accent">Hype</span></h2>
+    <div class="notice center">
+      <p>Need help, want to report a problem or have a question?<br>Open a ticket on our Discord and the staff will take care of you.</p>
+      <button class="btn btn-primary btn-lg" onclick="join('ticket')">🎫 Open ticket</button>
+    </div>
+  </section>
+
+  <!-- ============ VIP ============ -->
+  <section id="p-vip" class="page" hidden>
+    <button class="btn btn-nav" onclick="page('home')">← Home</button>
+    <h2>👑 How to get <span class="accent">VIP</span></h2>
+
+    <div class="vip-grid">
+      <article class="vip-card">
+        <div class="num">1</div>
+        <h3>Buy / Donate</h3>
+        <div class="price-row"><span class="pill">💳 PayPal</span></div>
+        <div class="price-row"><span class="pill gold">💰 $5 = 1 year</span><span class="pill gold">🪙 $1 = 1 month</span></div>
+      </article>
+
+      <article class="vip-card">
+        <div class="num">2</div>
+        <h3>Make high quality 📺 content about our servers</h3>
+        <p class="muted left">YouTube videos featuring our servers. Within one month of the upload date they must:</p>
+        <ul class="rules">
+          <li>Be of good quality (not only the resolution): background music, good design, a cool topic or something impressive.</li>
+          <li>Have at least <b>100 views</b></li>
+          <li>Have at least <b>20 likes</b></li>
+          <li>Have at least <b>10 comments</b></li>
+          <li>Have at least <b>20 subscribers</b></li>
+        </ul>
+        <p class="muted left">Then contact us on the Discord server or the Telegram channel so we can check and do what is needed.</p>
+      </article>
+
+      <article class="vip-card">
+        <div class="num">3</div>
+        <h3>Boost our Discord server</h3>
+        <div class="price-row"><span class="pill gold">⏫ 1 boost = 1 month</span></div>
+      </article>
+
+      <article class="vip-card">
+        <div class="num">4</div>
+        <h3>Reach top 3 in the 🏆 leaderboard (RANK)</h3>
+        <ul class="rules">
+          <li>Finish in the top 3 players of the leaderboard of a Hype server.</li>
+          <li>You get a role called <b>RANK</b> (if you don't have a higher one).</li>
+          <li>RANK = VIP with fewer features, plus a purple medal icon.</li>
+          <li>All server stats reset on the 1st of each month.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="links">
+      <button class="btn btn-discord" onclick="join('discord')">Contact us on Discord</button>
+      <button class="btn btn-telegram" onclick="join('telegram')">Contact us on Telegram</button>
+    </div>
+  </section>
+
+  <!-- ============ COMMANDS ============ -->
+  <section id="p-commands" class="page" hidden>
+    <button class="btn btn-nav" onclick="page('home')">← Home</button>
+    <h2>⌨️ <span class="accent">Commands</span></h2>
+    <div id="cmdGroups" class="cmd-groups"></div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <p class="quote">“Play fair, laugh loud, and blow things up together — that's the HYPE way.”</p>
+    <p class="since">Since 2019</p>
+  </footer>
+</main>
+
+<section id="p-library" class="page" hidden><button class="btn btn-nav" onclick="page('home')">← Home</button><h2>Plugin Library</h2><div id="libraryList" class="page-cards"></div></section>
+<section id="p-academy" class="page" hidden><button class="btn btn-nav" onclick="page('home')">← Home</button><h2>Modding Academy</h2><div id="academyList" class="page-cards"></div></section>
+<section id="p-showcase" class="page" hidden><button class="btn btn-nav" onclick="page('home')">← Home</button><h2>Developer Showcase</h2><div id="showcaseList" class="page-cards"></div></section>
+<section id="p-chat" class="page" hidden><button class="btn btn-nav" onclick="page('home')">← Home</button><h2>Staff chat</h2><p>Local demo only</p><div id="messages" class="notice"></div><form id="chatForm"><input id="chatText" maxlength="500" required placeholder="Message"><button class="btn btn-primary">Send</button></form></section>
+<div id="toast" class="toast" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
